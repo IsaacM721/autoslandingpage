@@ -1,36 +1,83 @@
 ---
-title: Formulario de Contacto
+title: Bienvenido a Nuestra Landing Page
 slug: /
 sections:
   - type: GenericSection
     title:
-      text: Formulario de Contacto
+      text: ¡Descubre Nuestros Servicios!
       color: text-dark
       type: TitleBlock
+    subtitle: Estamos aquí para ayudarte
     text: >
-      <div style="display: flex; justify-content: center; align-items: center; padding: 20px;">
-        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeaZUwPtHjDb8erWTkG-d_0Ya1pRqrNqcLTLPj_jC45FalvtA/viewform?embedded=true" 
-                width="640" 
-                height="970" 
-                frameborder="0" 
-                marginheight="0" 
-                marginwidth="0">
-          Cargando...
-        </iframe>
-      </div>
+      Ofrecemos soluciones innovadoras para tu negocio. Completa nuestro formulario y comienza tu viaje hacia el éxito.
+    colors: bg-neutral-fg-dark
+    styles:
+      self:
+        alignItems: center
+        padding:
+          - pt-16
+          - pb-16
+          - pl-16
+          - pr-16
+  - type: GenericSection
     colors: bg-light-fg-dark
     styles:
       self:
         alignItems: center
-        flexDirection: row
+        justifyContent: center
         padding:
           - pt-8
+          - pb-16
           - pl-8
-          - pb-8
           - pr-8
+    text: >
+      <div style="max-width: 800px; margin: 0 auto; background-color: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeaZUwPtHjDb8erWTkG-d_0Ya1pRqrNqcLTLPj_jC45FalvtA/viewform?embedded=true" 
+                width="100%" 
+                height="970" 
+                frameborder="0" 
+                marginheight="0" 
+                marginwidth="0"
+                style="display: block; margin: 0 auto;">
+          Cargando...
+        </iframe>
+      </div>
+  - type: FeaturedItemsSection
+    colors: bg-neutral-fg-dark
+    styles:
+      self:
+        justifyContent: center
+        padding:
+          - pt-16
+          - pb-16
+          - pl-8
+          - pr-8
+    items:
+      - type: FeaturedItem
+        title: Rapidez
+        text: Respuesta inmediata a tus consultas
+        image:
+          url: /images/icon1.svg
+          altText: Icono de rapidez
+          type: ImageBlock
+      - type: FeaturedItem
+        title: Calidad
+        text: Servicio de primera clase garantizado
+        image:
+          url: /images/icon2.svg
+          altText: Icono de calidad
+          type: ImageBlock
+      - type: FeaturedItem
+        title: Soporte
+        text: Atención personalizada 24/7
+        image:
+          url: /images/icon3.svg
+          altText: Icono de soporte
+          type: ImageBlock
 seo:
-  metaTitle: Formulario de Contacto
-  metaDescription: Formulario de contacto para nuestros servicios.
+  metaTitle: Landing Page - Bienvenido
+  metaDescription: Descubre nuestros servicios y completa nuestro formulario para comenzar.
+  socialImage: /images/main-hero.jpg
   type: Seo
 type: PageLayout
     items:
