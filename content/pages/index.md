@@ -74,12 +74,7 @@ sections:
           url: /images/icon3.svg
           altText: Icono de soporte
           type: ImageBlock
-seo:
-  metaTitle: Landing Page - Bienvenido
-  metaDescription: Descubre nuestros servicios y completa nuestro formulario para comenzar.
-  socialImage: /images/main-hero.jpg
-  type: Seo
-type: PageLayout
+  - type: FeaturedItemsSection
     items:
       - type: FeaturedItem
         title: 500k
@@ -759,8 +754,8 @@ type: PageLayout
     colors: bg-light-fg-dark
     type: GenericSection
 seo:
-  metaTitle: Home - Demo site
-  metaDescription: This demo site is built with Netlify Create.
+  metaTitle: Landing Page - Bienvenido
+  metaDescription: Descubre nuestros servicios y completa nuestro formulario para comenzar.
   socialImage: /images/main-hero.jpg
   type: Seo
 type: PageLayout
