@@ -1,65 +1,38 @@
 ---
-title: Home
+title: Formulario de Contacto
 slug: /
 sections:
   - type: GenericSection
     title:
-      text: Unblock your team boost your time to production
+      text: Formulario de Contacto
       color: text-dark
       type: TitleBlock
-    subtitle: Subtitle goes here
     text: >
-      A Netlify Create website is a git repo that you own. Every code commit is
-      instantly reflected in the visual editor and since every visual edit is a
-      git commit, git workflows and collaboration just work.
-    actions:
-      - label: Get started
-        altText: ''
-        url: /
-        showIcon: false
-        icon: arrowRight
-        iconPosition: right
-        style: secondary
-        elementId: ''
-        type: Button
-      - label: See Tutorials
-        altText: ''
-        url: /
-        showIcon: true
-        icon: arrowRight
-        iconPosition: right
-        style: primary
-        elementId: ''
-        type: Link
-    media:
-      url: /images/main-hero.svg
-      altText: Unblock your team boost your time to production preview
-      elementId: ''
-      type: ImageBlock
-    badge:
-      label: This is a badge
-      color: text-primary
-      type: Badge
-    elementId: ''
+      <div style="display: flex; justify-content: center; align-items: center; padding: 20px;">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeaZUwPtHjDb8erWTkG-d_0Ya1pRqrNqcLTLPj_jC45FalvtA/viewform?embedded=true" 
+                width="640" 
+                height="970" 
+                frameborder="0" 
+                marginheight="0" 
+                marginwidth="0">
+          Cargando...
+        </iframe>
+      </div>
     colors: bg-light-fg-dark
     styles:
       self:
         alignItems: center
         flexDirection: row
         padding:
-          - pt-16
-          - pl-16
-          - pb-16
-          - pr-16
-  - type: FeaturedItemsSection
-    title:
-      text: Key Benefits
-      color: text-dark
-      styles:
-        self:
-          textAlign: center
-      type: TitleBlock
-    subtitle: Subtitle goes here
+          - pt-8
+          - pl-8
+          - pb-8
+          - pr-8
+seo:
+  metaTitle: Formulario de Contacto
+  metaDescription: Formulario de contacto para nuestros servicios.
+  type: Seo
+type: PageLayout
     items:
       - type: FeaturedItem
         title: 500k
