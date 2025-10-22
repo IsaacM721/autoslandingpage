@@ -1,11 +1,11 @@
 {
-    "light": "#ffffff",
-    "dark": "#4A4A4A",
-    "neutral": "#E8E8EB",
-    "neutralAlt": "#DCDCDC",
-    "primary": "#2a2a2a",
+    "light": "#0a0e27",
+    "dark": "#00fff9",
+    "neutral": "#1a1f3a",
+    "neutralAlt": "#252a4a",
+    "primary": "#ff00ff",
     "fontBody": "sans",
-    "fontHeadlines": "sans",
+    "fontHeadlines": "cyber",
     "h1": {
         "size": "6xl",
         "weight": "normal",
