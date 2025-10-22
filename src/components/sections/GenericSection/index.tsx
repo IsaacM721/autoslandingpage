@@ -1,6 +1,7 @@
 import * as React from 'react';
 import Markdown from 'markdown-to-jsx';
 import classNames from 'classnames';
+import { motion } from 'framer-motion';
 
 import { getComponent } from '../../components-registry';
 import { mapStylesToClassNames as mapStyles } from '../../../utils/map-styles-to-class-names';
@@ -31,51 +32,78 @@ export default function GenericSection(props) {
                     'w-full',
                     'flex',
                     mapFlexDirectionStyles(flexDirection, hasTextContent, hasMedia),
-                    /* handle horizontal positioning of content on small screens or when direction is col or col-reverse, mapping justifyContent to alignItems instead since it's a flex column */
                     mapStyles({ alignItems: styles?.self?.justifyContent ?? 'flex-start' }),
-                    /* handle vertical positioning of content on large screens if it's a two col layout */
                     hasMedia && hasTextContent && hasXDirection ? mapAlignItemsStyles(alignItems) : undefined,
                     'gap-x-12',
                     'gap-y-16'
                 )}
             >
                 {hasTextContent && (
-                    <div
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
                         className={classNames('w-full', 'max-w-sectionBody', {
                             'lg:max-w-[27.5rem]': hasMedia && hasXDirection
                         })}
                     >
-                        {badge && <Badge {...badge} {...(enableAnnotations && { 'data-sb-field-path': '.badge' })} />}
+                        {badge && (
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.5, delay: 0.2 }}
+                            >
+                                <Badge {...badge} {...(enableAnnotations && { 'data-sb-field-path': '.badge' })} />
+                            </motion.div>
+                        )}
                         {title && (
-                            <TitleBlock
-                                {...title}
-                                className={classNames({ 'mt-4': badge?.label })}
-                                {...(enableAnnotations && { 'data-sb-field-path': '.title' })}
-                            />
+                            <motion.div
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.6, delay: 0.3 }}
+                            >
+                                <TitleBlock
+                                    {...title}
+                                    className={classNames({ 'mt-4': badge?.label })}
+                                    {...(enableAnnotations && { 'data-sb-field-path': '.title' })}
+                                />
+                            </motion.div>
                         )}
                         {subtitle && (
-                            <p
+                            <motion.p
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.6, delay: 0.4 }}
                                 className={classNames('text-lg', 'sm:text-2xl', styles?.subtitle ? mapStyles(styles?.subtitle) : undefined, {
                                     'mt-4': badge?.label || title?.text
                                 })}
                                 {...(enableAnnotations && { 'data-sb-field-path': '.subtitle' })}
                             >
                                 {subtitle}
-                            </p>
+                            </motion.p>
                         )}
                         {text && (
-                            <Markdown
-                                options={{ forceBlock: true, forceWrapper: true }}
-                                className={classNames('sb-markdown', 'sm:text-lg', styles?.text ? mapStyles(styles?.text) : undefined, {
-                                    'mt-6': badge?.label || title?.text || subtitle
-                                })}
-                                {...(enableAnnotations && { 'data-sb-field-path': '.text' })}
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ duration: 0.8, delay: 0.5 }}
                             >
-                                {text}
-                            </Markdown>
+                                <Markdown
+                                    options={{ forceBlock: true, forceWrapper: true }}
+                                    className={classNames('sb-markdown', 'sm:text-lg', styles?.text ? mapStyles(styles?.text) : undefined, {
+                                        'mt-6': badge?.label || title?.text || subtitle
+                                    })}
+                                    {...(enableAnnotations && { 'data-sb-field-path': '.text' })}
+                                >
+                                    {text}
+                                </Markdown>
+                            </motion.div>
                         )}
                         {actions.length > 0 && (
-                            <div
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.6, delay: 0.6 }}
                                 className={classNames(
                                     'flex',
                                     'flex-wrap',
@@ -96,12 +124,15 @@ export default function GenericSection(props) {
                                         {...(enableAnnotations && { 'data-sb-field-path': `.${index}` })}
                                     />
                                 ))}
-                            </div>
+                            </motion.div>
                         )}
-                    </div>
+                    </motion.div>
                 )}
                 {hasMedia && (
-                    <div
+                    <motion.div
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, delay: 0.4 }}
                         className={classNames('w-full', 'flex', mapStyles({ justifyContent: styles?.self?.justifyContent ?? 'flex-start' }), {
                             'max-w-sectionBody': media.__metadata.modelName === 'FormBlock',
                             'lg:w-[57.5%] lg:shrink-0': hasTextContent && hasXDirection,
@@ -109,7 +140,7 @@ export default function GenericSection(props) {
                         })}
                     >
                         <Media media={media} hasAnnotations={enableAnnotations} />
-                    </div>
+                    </motion.div>
                 )}
             </div>
         </Section>
